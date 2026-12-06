@@ -104,8 +104,9 @@ pub struct TransformCalibration {
     // between the points from which the transform estimate was formed. If this
     // value is 0.05 (a decent fit), then during a slew of 100 degrees the
     // expected error in the IMU estimate will be 0.05 * 100 degrees or 5
-    // degrees.
-    pub transform_error_fraction: f64,
+    // degrees. None if the transform estimate is a fallback that hasn't been
+    // fitted to this device's data yet.
+    pub transform_error_fraction: Option<f64>,
 
     // Identifies which gyro axis is parallel to the camera view axis, and the
     // degree of misalignment.
