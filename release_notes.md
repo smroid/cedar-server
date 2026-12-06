@@ -676,3 +676,9 @@ Cedar-server version: 1.7.6
 Cedar-server version: 1.7.7
 
 * More reliable Bluetooth on Raspberry Pi Zero 2 W.
+
+# December 6 2026
+
+Cedar-server version: 1.7.8
+
+* Hopper's gyro tracking no longer needs an initial calibration session.
