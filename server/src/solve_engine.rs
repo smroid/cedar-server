@@ -367,7 +367,7 @@ impl SolveEngine {
         };
         if let Some(imu_tracker) = imu_tracker {
             if !use_imu_tracker {
-                imu_tracker.lock().await.reset().await;
+                imu_tracker.lock().await.clear_session_calibration().await;
             }
         }
     }

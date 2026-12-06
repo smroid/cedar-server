@@ -550,7 +550,11 @@ impl MyCedar {
                     ));
                 }
                 Some(imu_tracker) => {
-                    imu_tracker.lock().await.reset().await;
+                    if let Err(e) =
+                        imu_tracker.lock().await.discard_calibration().await
+                    {
+                        return Err(tonic_status(e));
+                    }
                 }
             }
         }

@@ -137,8 +137,13 @@ pub trait ImuTrait {
     // (clouds, etc) or platform motion preventing star detection.
     async fn report_camera_pointing_lost(&self);
 
-    // Discards all calibration state.
-    async fn reset(&self);
+    // Discards the calibration state obtained during this session. Saved
+    // calibration state is kept and applies again.
+    async fn clear_session_calibration(&self);
+
+    // Discards all calibration state, including saved calibration state, so
+    // that calibration starts over from scratch.
+    async fn discard_calibration(&self) -> Result<(), CanonicalError>;
 
     // IMU-derived estimate of camera pointing as of the given time. The
     // timestamp must not precede the timestamp of the most recent
