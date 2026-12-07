@@ -23,6 +23,7 @@ use cedar_camera::{
 };
 use cedar_elements::{
     astro_util::{alt_az_from_equatorial, celestial_coord_from_horizon},
+    board::board_info,
     cedar::{
         cedar_server::CedarServer, CalibrationData, CelestialCoordFormat,
         DetectSensitivity, FeatureLevel, FixedSettings, ImageCoord, LatLong,
@@ -494,18 +495,8 @@ impl MyCedar {
         saving_state: Arc<AtomicBool>,
     ) -> Result<Self, CanonicalError> {
         let cedar_version = env!("CARGO_PKG_VERSION");
-        // These device-tree files exist only on Raspberry Pi; on x86 dev hosts
-        // they are absent, so default to empty rather than panicking.
-        let processor_model =
-            fs::read_to_string("/sys/firmware/devicetree/base/model")
-                .unwrap_or_default()
-                .trim_end_matches('\0')
-                .to_string();
-        let serial_number =
-            fs::read_to_string("/sys/firmware/devicetree/base/serial-number")
-                .unwrap_or_default()
-                .trim_end_matches('\0')
-                .to_string();
+        let processor_model = board_info().model.clone();
+        let serial_number = board_info().serial_number.clone();
         let reader = BufReader::new(fs::File::open("/etc/os-release").unwrap());
         let mut os_version: String = "".to_string();
         for line in reader.lines() {

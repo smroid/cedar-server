@@ -2,6 +2,7 @@
 // See LICENSE file in root directory for license terms.
 
 pub mod astro_util;
+pub mod board;
 pub mod cedar_sky_trait;
 pub mod durable_file;
 pub mod hot_pixel_trait;

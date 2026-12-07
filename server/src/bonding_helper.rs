@@ -10,6 +10,7 @@ use std::{
 };
 
 use bluer::{agent::Agent, Address, Session};
+use cedar_elements::board::board_info;
 use log::{info, warn};
 use tokio::{sync::mpsc, time::timeout};
 
@@ -154,14 +155,7 @@ fn parse_acl_mtu(text: &str) -> Option<(u32, u32)> {
 }
 
 fn is_pi_zero_2w() -> bool {
-    static IS_ZERO_2W: OnceLock<bool> = OnceLock::new();
-    *IS_ZERO_2W.get_or_init(|| {
-        // Absent on hosts without a device tree; treat as not a Zero 2 W.
-        std::fs::read_to_string("/sys/firmware/devicetree/base/model")
-            .unwrap_or_default()
-            .trim_end_matches('\0')
-            .contains("Raspberry Pi Zero 2 W")
-    })
+    board_info().model.contains("Raspberry Pi Zero 2 W")
 }
 
 /// Applies the link policy and, on a Pi Zero 2 W, the ACL packet cap. Both

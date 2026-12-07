@@ -12,6 +12,8 @@ use std::{
     time::Duration,
 };
 
+use cedar_elements::board::board_info;
+
 // Our state, shared between ActivityLed methods and the worker thread.
 pub struct ActivityLed {
     state: Arc<Mutex<SharedState>>,
@@ -116,14 +118,7 @@ impl ActivityLed {
 
     fn worker(state: Arc<Mutex<SharedState>>, got_signal: Arc<AtomicBool>) {
         // Raspberry Pi 5 reverses the control signal to the ACT led.
-        // On hosts without a device tree (e.g. x86 dev machines) this file is
-        // absent; default to empty (non-Pi5).
-        let processor_model =
-            fs::read_to_string("/sys/firmware/devicetree/base/model")
-                .unwrap_or_default()
-                .trim_end_matches('\0')
-                .to_string();
-        let is_rpi5 = processor_model.contains("Raspberry Pi 5");
+        let is_rpi5 = board_info().model.contains("Raspberry Pi 5");
         let off_value = if is_rpi5 { "1" } else { "0" };
         let on_value = if is_rpi5 { "0" } else { "1" };
 
