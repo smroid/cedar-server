@@ -72,7 +72,8 @@ EOF
 
 echo
 echo "Copying Tetra3 server"
-sudo cp -R $REPOS_PATH/tetra3_server $HOMEDIR/cedar
+sudo rsync -a --exclude=.git --exclude=target \
+     $REPOS_PATH/tetra3_server $HOMEDIR/cedar
 
 echo
 echo "Copying Cedar-Aim web app"
