@@ -1,10 +1,11 @@
 #!/bin/bash
 
-# Check for the --release and --asi flags (any order). Default is the Raspberry
-# Pi camera; pass --asi for a unit using a ZWO ASI camera instead (requires
-# asi_camera2/install.sh to have been run first).
+# Check for the --release and --asi flags (any order). Default is support for
+# both the Raspberry Pi camera and ZWO ASI cameras; pass --asi to build ASI
+# camera support only. ASI cameras also need asi_camera2/install.sh to have
+# been run.
 release_flag=""
-camera_feature="rpi-camera"
+camera_feature="rpi-camera asi-camera"
 for arg in "$@"; do
     case "$arg" in
         --release)

@@ -44,17 +44,24 @@ echo "Copying Cedar server binary"
 sudo cp $REPOS_PATH/cedar-server/cedar/bin/cedar-box-server $HOMEDIR/cedar/bin/cedar-box-server
 
 echo
+echo "Installing udev rule for ASI cameras"
+sudo install -m 644 \
+     $REPOS_PATH/asi_camera2/asi_sdk/ASI_linux_mac_SDK_V1.29/lib/asi.rules \
+     $ROOT/lib/udev/rules.d
+
+echo
 echo "Copying demo images"
 sudo cp $REPOS_PATH/cedar-server/run/demo_images/* $HOMEDIR/run/demo_images
 
 echo
 echo "Copying Cedar-Solve component"
-sudo cp -R $REPOS_PATH/cedar-solve $HOMEDIR/cedar
+sudo rsync -a --exclude=.git --exclude=.cedar_venv \
+     $REPOS_PATH/cedar-solve $HOMEDIR/cedar
 
 echo
 echo "Create virtual env"
-sudo rm -rf $HOMEDIR/cedar/cedar-solve/.cedar_venv
 sudo chroot $ROOT /bin/bash << 'EOF'
+set -e
 python -m venv /home/cedar/cedar/cedar-solve/.cedar_venv
 source /home/cedar/cedar/cedar-solve/.cedar_venv/bin/activate
 cd /home/cedar/cedar/cedar-solve
